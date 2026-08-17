@@ -1,0 +1,4 @@
+# pnpm 11 reads settings from this file rather than the "pnpm" key in package.json.
+# esbuild ships a postinstall that links the platform binary, so it is allowed to run.
+allowBuilds:
+  esbuild: true

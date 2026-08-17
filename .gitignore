@@ -1,0 +1,25 @@
+# dependencies
+node_modules
+
+# nuxt / nitro build output
+.nuxt
+.output
+.data
+dist
+
+# local env
+.env
+.env.*
+!.env.example
+
+# test output
+test-results
+playwright-report
+blob-report
+coverage
+
+# editor / os
+.DS_Store
+.idea
+.vscode
+*.log

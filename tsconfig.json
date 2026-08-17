@@ -1,0 +1,10 @@
+{
+  "//": "Nuxt generates the real configurations into .nuxt on prepare. This file only points at them, which is why it carries no compiler options of its own.",
+  "files": [],
+  "references": [
+    { "path": "./.nuxt/tsconfig.app.json" },
+    { "path": "./.nuxt/tsconfig.server.json" },
+    { "path": "./.nuxt/tsconfig.shared.json" },
+    { "path": "./.nuxt/tsconfig.node.json" }
+  ]
+}
