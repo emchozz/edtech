@@ -36,7 +36,7 @@ browser, so the schema can be explored without a separate client.
 | `pnpm test` | Domain and API tests (Vitest), 72 tests |
 | `pnpm test:watch` | The same in watch mode |
 | `pnpm test:e2e:install` | One-off: download the Playwright browser |
-| `pnpm test:e2e` | UI tests (Playwright), 4 tests, starts its own server |
+| `pnpm test:e2e` | UI tests (Playwright), 5 tests, starts its own server |
 | `pnpm typecheck` | `vue-tsc` across the app, the server, and the shared code |
 
 Run `pnpm test:e2e:install` once before the first `pnpm test:e2e`.
@@ -174,7 +174,7 @@ silently.
 
 ## Testing
 
-76 tests in total.
+77 tests in total.
 
 - **`tests/unit`** (34): the readiness domain and the date arithmetic. Scoring,
   rounding, the required versus optional split, missing-list ordering, timeline
@@ -184,8 +184,9 @@ silently.
   schema, with a fresh store and a frozen clock per test. Covers filtering,
   pagination, validation failures, both error codes, idempotency, and the
   score staying in step with status changes in both directions.
-- **`tests/e2e`** (4): the full flow through a browser, plus persistence across a
-  reload and two validation paths.
+- **`tests/e2e`** (5): the full flow through a browser, plus persistence across a
+  reload, two validation paths, and recovery from a profile id left behind by an
+  earlier server run.
 
 The API tests execute operations directly against the schema rather than over
 HTTP. That is deliberate: it keeps them fast and removes a server from the loop.
@@ -200,8 +201,10 @@ The domain layer was written test-first. The API layer was too. The UI was not.
 These are honest gaps, not oversights.
 
 - **Data is in memory.** Restarting the server clears every profile and
-  checklist. Programmes are seed data and always return. The dashboard detects a
-  profile id that no longer exists and offers to create a new one.
+  checklist. Programmes are seed data and always return. Every page recovers
+  from a profile id the server no longer knows: intake drops it and starts a
+  fresh profile without losing what has been typed, the programme page returns
+  to intake, and the dashboard offers to create a new profile.
 - **No authentication or authorisation.** Any profile id in the URL is
   accepted.
 - **Client-side GraphQL types are hand-written**, not generated. A schema change

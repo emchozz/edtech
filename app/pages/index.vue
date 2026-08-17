@@ -55,7 +55,7 @@ const PROFILE = /* GraphQL */ `
 `
 
 const router = useRouter()
-const { profileId, setProfileId } = useCurrentProfileId()
+const { profileId, setProfileId, clearProfileId } = useCurrentProfileId()
 const hydrated = useHydrated()
 
 /**
@@ -102,7 +102,14 @@ watch(
         { id },
       )
 
-      if (!data.profile) return
+      // The server does not know this id. Almost always it is left over from
+      // before a restart, since the store is in memory. Dropping it puts the
+      // page back into intake rather than offering an edit form that could
+      // never save.
+      if (!data.profile) {
+        clearProfileId()
+        return
+      }
 
       form.name = data.profile.name
       form.email = data.profile.email
@@ -113,9 +120,13 @@ watch(
         label: score.label,
         score: String(score.score),
       }))
-    } catch {
-      // A stale id from a previous server run is not worth an error banner:
-      // the form simply stays empty and creates a fresh profile on submit.
+    } catch (error) {
+      // Same treatment for an explicit NOT_FOUND. Any other failure leaves the
+      // id alone, since a network blip should not silently discard the profile
+      // the student is working on.
+      if (error instanceof GraphqlRequestError && error.code === 'NOT_FOUND') {
+        clearProfileId()
+      }
     }
   },
   { immediate: true },
@@ -172,20 +183,37 @@ async function submit() {
 
   submitting.value = true
 
+  async function createAndContinue() {
+    const data = await graphqlRequest<{ createProfile: { id: string } }>(
+      CREATE_PROFILE,
+      { input },
+    )
+    setProfileId(data.createProfile.id)
+    await router.push('/programmes')
+  }
+
   try {
     if (isEditing.value && profileId.value) {
-      await graphqlRequest(UPDATE_PROFILE, {
-        id: profileId.value,
-        input,
-      })
-      saved.value = true
+      try {
+        await graphqlRequest(UPDATE_PROFILE, { id: profileId.value, input })
+        saved.value = true
+      } catch (error) {
+        // The profile disappeared between loading this page and saving it,
+        // which happens whenever the server restarts mid-session. Everything
+        // typed is already valid, so it is saved as a new profile rather than
+        // handed back with an error the student cannot act on.
+        if (
+          error instanceof GraphqlRequestError &&
+          error.code === 'NOT_FOUND'
+        ) {
+          clearProfileId()
+          await createAndContinue()
+        } else {
+          throw error
+        }
+      }
     } else {
-      const data = await graphqlRequest<{ createProfile: { id: string } }>(
-        CREATE_PROFILE,
-        { input },
-      )
-      setProfileId(data.createProfile.id)
-      await router.push('/programmes')
+      await createAndContinue()
     }
   } catch (error) {
     if (error instanceof GraphqlRequestError && error.issues.length > 0) {

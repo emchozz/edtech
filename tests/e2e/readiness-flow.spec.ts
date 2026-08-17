@@ -131,6 +131,33 @@ test('the intake form reports validation errors without submitting', async ({
   await expect(page).toHaveURL(/\/$/)
 })
 
+test('a profile id left from a previous server run recovers without an error', async ({
+  page,
+}) => {
+  // The store is in memory, so a restart leaves the browser holding an id the
+  // server no longer knows. That is normal use, not an edge case.
+  await page.addInitScript(() => {
+    window.localStorage.setItem('admissions.profileId', 'profile-long-gone')
+  })
+
+  await page.goto('/')
+  await waitForInteractive(page, 'submit-profile')
+
+  // The stale id is discarded, so the page offers intake rather than an edit
+  // form for a profile that cannot be saved.
+  await expect(
+    page.getByRole('heading', { name: 'Tell us about you' }),
+  ).toBeVisible()
+  await expect(page.locator('[role="alert"]')).toHaveCount(0)
+
+  await page.getByTestId('name').fill('Miras Dedejic')
+  await page.getByTestId('email').fill(`miras.${Date.now()}@example.com`)
+  await page.getByTestId('targetTerm').fill('Autumn 2027')
+  await page.getByTestId('submit-profile').click()
+
+  await expect(page).toHaveURL(/\/programmes$/)
+})
+
 test('the intake form refuses two test scores with the same label', async ({
   page,
 }) => {
