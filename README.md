@@ -33,10 +33,10 @@ browser, so the schema can be explored without a separate client.
 | `pnpm dev` | Development server, UI and API together |
 | `pnpm build` | Production build |
 | `pnpm preview` | Serve the production build |
-| `pnpm test` | Domain and API tests (Vitest), 67 tests |
+| `pnpm test` | Domain and API tests (Vitest), 72 tests |
 | `pnpm test:watch` | The same in watch mode |
 | `pnpm test:e2e:install` | One-off: download the Playwright browser |
-| `pnpm test:e2e` | UI tests (Playwright), 3 tests, starts its own server |
+| `pnpm test:e2e` | UI tests (Playwright), 4 tests, starts its own server |
 | `pnpm typecheck` | `vue-tsc` across the app, the server, and the shared code |
 
 Run `pnpm test:e2e:install` once before the first `pnpm test:e2e`.
@@ -174,18 +174,18 @@ silently.
 
 ## Testing
 
-70 tests in total.
+76 tests in total.
 
 - **`tests/unit`** (34): the readiness domain and the date arithmetic. Scoring,
   rounding, the required versus optional split, missing-list ordering, timeline
   ordering and status thresholds, year and leap-day boundaries, timezone
   stability, and rejection of malformed input.
-- **`tests/api`** (33): every query and mutation executed against the real
+- **`tests/api`** (38): every query and mutation executed against the real
   schema, with a fresh store and a frozen clock per test. Covers filtering,
   pagination, validation failures, both error codes, idempotency, and the
   score staying in step with status changes in both directions.
-- **`tests/e2e`** (3): the full flow through a browser, plus persistence across a
-  reload and the form-level validation path.
+- **`tests/e2e`** (4): the full flow through a browser, plus persistence across a
+  reload and two validation paths.
 
 The API tests execute operations directly against the schema rather than over
 HTTP. That is deliberate: it keeps them fast and removes a server from the loop.
