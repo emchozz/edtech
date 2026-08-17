@@ -44,7 +44,7 @@ Run `pnpm test:e2e:install` once before the first `pnpm test:e2e`.
 ## How it is put together
 
 ```
-shared/          types, Zod schemas, and date helpers used by BOTH sides
+shared/          types, Zod schemas, and date helpers used by both sides
 server/domain/   pure readiness logic: no store, no HTTP, no clock
 server/repo/     in-memory store behind a factory
 server/graphql/  schema, resolvers, error shape
@@ -59,7 +59,7 @@ timeline. It imports nothing from GraphQL, Nitro, or the store, and it never
 reads the clock: `now` is an argument. That is what makes it worth testing
 properly, and it is where most of the test suite is aimed.
 
-### The one decision that matters
+### The central decision
 
 **Nothing derived is ever stored.** The store holds only status, notes, and a
 timestamp per requirement. Due dates, the readiness score, the missing list, and
@@ -87,8 +87,8 @@ Every date is an ISO calendar date (`YYYY-MM-DD`) interpreted as UTC midnight.
 means an earlier due date.
 
 Local time is never used. On a machine west of UTC, doing this arithmetic in
-local time shifts every due date back by a day, which a reviewer in another
-timezone would see and the author would not.
+local time shifts every due date back by a day, which is invisible on the
+machine it was written on and obvious everywhere else.
 
 ## The API
 
@@ -188,11 +188,10 @@ silently.
   reload, two validation paths, and recovery from a profile id left behind by an
   earlier server run.
 
-The API tests execute operations directly against the schema rather than over
-HTTP. That is deliberate: it keeps them fast and removes a server from the loop.
-The transport itself is therefore only exercised by the Playwright run, which is
-a real gap in coverage rather than an oversight, and it is the first thing worth
-closing.
+The API tests execute operations against the schema rather than over HTTP, which
+keeps them fast and removes a server from the loop. The cost is that the
+transport is only exercised by the Playwright run. That is a real gap, not an
+oversight.
 
 The domain layer was written test-first. The API layer was too. The UI was not.
 
