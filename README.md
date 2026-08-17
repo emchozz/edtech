@@ -237,8 +237,6 @@ In rough priority order:
 6. **Reminders**, driven by the same milestone status the timeline already
    computes.
 
-## Architectural journal
-
-`DECISIONS.txt` records each decision as it was taken: the options considered,
-the reasoning, the cost, and the condition that would reverse it. It is more
-detailed than this README and is the better read for the "why".
+The reasoning behind each of these is in the sections above and in the comments
+at the top of `server/domain/readiness.ts`, `server/repo/store.ts`, and
+`shared/dates.ts`, which explain why those layers are shaped the way they are.

@@ -3,7 +3,8 @@
  *
  * Two deliberate departures from the brief's suggested signatures, both made
  * because the brief's version is ambiguous rather than because it is
- * inconvenient. Both are recorded in DECISIONS.txt entry 9.
+ * inconvenient. Both are listed in the README's assumptions section, since an
+ * undocumented deviation from a spec is indistinguishable from a mistake.
  *
  *  1. updateChecklistItem takes programId as well as profileId. A requirement id
  *     is only unique within a programme, and a profile may track several

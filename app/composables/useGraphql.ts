@@ -2,8 +2,11 @@
  * Minimal GraphQL client.
  *
  * There is no generated client and no Apollo. Every operation is a plain POST,
- * and errors are normalised into one shape the forms can read directly. See
- * DECISIONS.txt entry 4 for why codegen was skipped and what it costs.
+ * and errors are normalised into one shape the forms can read directly.
+ *
+ * Codegen was skipped deliberately: at this schema size the generated types
+ * would be close to the hand-written ones. The cost is that client-side types
+ * are asserted rather than proven, which the README states plainly.
  */
 
 export interface GraphqlIssue {

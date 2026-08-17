@@ -4,7 +4,7 @@
  * There is no authentication in this build, so the profile id created at intake
  * is kept in localStorage and used to build dashboard links. Routes still carry
  * the profile id in the URL, so every page renders on the server without
- * touching browser storage. See DECISIONS.txt entry 10.
+ * touching browser storage.
  */
 
 const STORAGE_KEY = 'admissions.profileId'

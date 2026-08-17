@@ -2,8 +2,8 @@
  * Domain types shared by the GraphQL server and the Nuxt UI.
  *
  * Nuxt auto-imports everything under shared/ on both sides, so this file is
- * the single definition of the contract. See DECISIONS.txt entry 4 for why
- * these are hand-written rather than generated from the SDL.
+ * the single definition of the contract. These are hand-written rather than
+ * generated from the SDL, which the README lists as a known limitation.
  */
 
 export type DegreeType = 'BACHELORS' | 'MASTERS' | 'PHD' | 'CERTIFICATE'
@@ -11,7 +11,7 @@ export type DegreeType = 'BACHELORS' | 'MASTERS' | 'PHD' | 'CERTIFICATE'
 /**
  * Doubles as the checklist grouping category. The brief asks for a checklist
  * "grouped by category" but never adds a category field, so Requirement.type
- * is treated as the category. See DECISIONS.txt entry 6.
+ * is treated as the category.
  */
 export type RequirementType =
   | 'ACADEMIC'

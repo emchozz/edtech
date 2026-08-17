@@ -4,7 +4,7 @@
  * Every date in this application is an ISO calendar date (YYYY-MM-DD) that is
  * interpreted as UTC midnight. Local time is never used, because a reviewer in
  * a different timezone to the author would otherwise see due dates shift by a
- * day. See DECISIONS.txt entry 5.
+ * day.
  *
  * This lives in shared/ rather than server/domain/ because the programme detail
  * page previews due dates before any checklist exists. Duplicating the offset

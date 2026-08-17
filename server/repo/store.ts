@@ -3,7 +3,7 @@
  *
  * Programmes are read-only seed data. Profiles and checklists live in Maps for
  * the lifetime of the server process, which is enough for the exercise and is
- * called out as a limitation in the README. See DECISIONS.txt entry 8.
+ * called out as a limitation in the README.
  *
  * The store is created by a factory rather than exported as a module singleton,
  * so tests get a clean instance with an injected clock and id factory instead of

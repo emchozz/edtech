@@ -8,7 +8,8 @@
  * Nothing derived is ever persisted. Due dates, the readiness score, the missing
  * list, and the timeline are all recomputed from
  *   (programme definition + stored per-requirement status)
- * on every read. See DECISIONS.txt entry 6.
+ * on every read. Nothing derived is written down, so the score, the missing
+ * list, and the checklist have no second copy that could go stale.
  */
 
 import type {

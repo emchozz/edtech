@@ -4,7 +4,7 @@
  * These live in shared/ so the Nuxt forms validate against exactly the same
  * rules as the resolvers. The client check is for feedback only. The server
  * re-validates every input, because a client-side check is a convenience, not
- * a control. See DECISIONS.txt entry 7.
+ * a control.
  */
 
 import { z } from 'zod'
