@@ -44,7 +44,7 @@ const CREATE_CHECKLIST = /* GraphQL */ `
 
 const route = useRoute()
 const router = useRouter()
-const { profileId } = useCurrentProfileId()
+const { profileId, clearProfileId } = useCurrentProfileId()
 const hydrated = useHydrated()
 
 const { data } = await useAsyncData(`programme-${route.params.id}`, () =>
@@ -88,6 +88,15 @@ async function startChecklist() {
     })
     await router.push(`/dashboard/${profileId.value}/${program.value.id}`)
   } catch (error) {
+    // A profile id left over from before a server restart no longer resolves.
+    // Clearing it and returning to intake is a recovery the student can act on,
+    // unlike the raw "No profile found with id" message.
+    if (error instanceof GraphqlRequestError && error.code === 'NOT_FOUND') {
+      clearProfileId()
+      await router.push('/')
+      return
+    }
+
     startError.value =
       error instanceof Error
         ? error.message

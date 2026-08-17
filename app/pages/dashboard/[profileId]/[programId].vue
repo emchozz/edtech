@@ -168,6 +168,15 @@ watch(data, (value) => {
 const program = computed(() => data.value?.program ?? null)
 const savingIds = ref<Set<string>>(new Set())
 const mutationError = ref<string | null>(null)
+/**
+ * Set when the server no longer recognises this profile.
+ *
+ * The store is in memory, so a server restart takes every profile with it while
+ * the dashboard is still open in the browser. The raw "No profile found with id"
+ * message is accurate and useless, so a NOT_FOUND from a mutation is turned into
+ * the same recovery route the initial load already offers.
+ */
+const sessionLost = ref(false)
 const openNotes = ref<Set<string>>(new Set())
 const noteDrafts = reactive<Record<string, string>>({})
 
@@ -213,10 +222,14 @@ async function applyUpdate(
     readiness.value = result.updateChecklistItem.readiness
     timeline.value = result.updateChecklistItem.timeline
   } catch (caught) {
-    mutationError.value =
-      caught instanceof Error
-        ? caught.message
-        : 'That change could not be saved.'
+    if (caught instanceof GraphqlRequestError && caught.code === 'NOT_FOUND') {
+      sessionLost.value = true
+    } else {
+      mutationError.value =
+        caught instanceof Error
+          ? caught.message
+          : 'That change could not be saved.'
+    }
   } finally {
     const next = new Set(savingIds.value)
     next.delete(requirementId)
@@ -299,8 +312,28 @@ useHead({
       {{ formatDate(program.applicationDeadline) }}.
     </p>
 
+    <div
+      v-if="sessionLost"
+      role="alert"
+      data-testid="session-lost"
+      class="mt-6 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200"
+    >
+      <p class="font-medium">Your profile is no longer on the server.</p>
+      <p class="mt-1">
+        Data is held in memory, so restarting the server clears every profile
+        and checklist. Nothing you do on this page will save until you create a
+        new profile.
+      </p>
+      <NuxtLink
+        to="/"
+        class="mt-2 inline-block font-medium text-brand-700 underline"
+      >
+        Create a new profile
+      </NuxtLink>
+    </div>
+
     <p
-      v-if="mutationError"
+      v-else-if="mutationError"
       role="alert"
       class="mt-6 rounded-lg bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800 ring-1 ring-rose-200"
     >

@@ -63,6 +63,26 @@ export const createProfileSchema = z.object({
   testScores: z
     .array(testScoreSchema)
     .max(10, 'Ten test scores is the maximum')
+    // One label, one score. Two rows sharing a label leave no answer to "which
+    // score counts", and nothing downstream could resolve it. Comparison is on
+    // the trimmed, lowercased label, so "IELTS" and " ielts " collide.
+    .superRefine((scores, ctx) => {
+      const seen = new Set<string>()
+
+      for (const score of scores) {
+        const key = score.label.trim().toLowerCase()
+
+        if (seen.has(key)) {
+          ctx.addIssue({
+            code: 'custom',
+            message: `You have listed ${score.label} twice. Keep one score per test.`,
+          })
+          return
+        }
+
+        seen.add(key)
+      }
+    })
     .nullish(),
   targetTerm: z
     .string()

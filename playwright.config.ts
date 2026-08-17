@@ -25,6 +25,10 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    env: { PORT: String(PORT) },
+    // Nuxt takes a per-directory dev lock, so the test server refuses to start
+    // if a development server is already running for browsing. They listen on
+    // different ports and hold separate in-memory stores, so bypassing the lock
+    // is safe here.
+    env: { PORT: String(PORT), NUXT_IGNORE_LOCK: '1' },
   },
 })

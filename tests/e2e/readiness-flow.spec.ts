@@ -130,3 +130,35 @@ test('the intake form reports validation errors without submitting', async ({
   await expect(page.getByText('Enter a valid email address')).toBeVisible()
   await expect(page).toHaveURL(/\/$/)
 })
+
+test('the intake form refuses two test scores with the same label', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await waitForInteractive(page, 'submit-profile')
+
+  await page.getByTestId('name').fill('Amara Okafor')
+  await page.getByTestId('email').fill(`amara.${Date.now()}@example.com`)
+  await page.getByTestId('targetTerm').fill('Autumn 2027')
+
+  const addScore = page.getByRole('button', { name: 'Add a test score' })
+  await addScore.click()
+  await page.getByLabel('Test name 1').fill('IELTS')
+  await page.getByLabel('Score 1').fill('8')
+
+  await addScore.click()
+  await page.getByLabel('Test name 2').fill('IELTS')
+  await page.getByLabel('Score 2').fill('6')
+
+  await page.getByTestId('submit-profile').click()
+
+  await expect(page.getByText(/listed IELTS twice/i)).toBeVisible()
+  await expect(page).toHaveURL(/\/$/)
+
+  // Correcting the label clears the block and lets the profile through.
+  await page.getByLabel('Test name 2').fill('GRE')
+  await page.getByLabel('Score 2').fill('320')
+  await page.getByTestId('submit-profile').click()
+
+  await expect(page).toHaveURL(/\/programmes$/)
+})

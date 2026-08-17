@@ -281,6 +281,76 @@ describe('createProfile', () => {
     expect(result.errors?.[0]?.extensions?.code).toBe('BAD_USER_INPUT')
   })
 
+  it('rejects two test scores sharing a label', async () => {
+    const server = createTestServer()
+
+    const result = await server.execute(CREATE_PROFILE, {
+      input: {
+        ...validProfile,
+        testScores: [
+          { label: 'IELTS', score: 8 },
+          { label: 'IELTS', score: 6 },
+        ],
+      },
+    })
+
+    const error = result.errors?.[0]
+    expect(error?.extensions?.code).toBe('BAD_USER_INPUT')
+    expect(error?.extensions?.issues).toEqual([
+      expect.objectContaining({ path: 'testScores' }),
+    ])
+  })
+
+  it('treats labels differing only by case or padding as duplicates', async () => {
+    const server = createTestServer()
+
+    const result = await server.execute(CREATE_PROFILE, {
+      input: {
+        ...validProfile,
+        testScores: [
+          { label: 'IELTS', score: 8 },
+          { label: '  ielts  ', score: 6 },
+        ],
+      },
+    })
+
+    expect(result.errors?.[0]?.extensions?.code).toBe('BAD_USER_INPUT')
+  })
+
+  it('names the repeated label in the error message', async () => {
+    const server = createTestServer()
+
+    const result = await server.execute(CREATE_PROFILE, {
+      input: {
+        ...validProfile,
+        testScores: [
+          { label: 'TOEFL', score: 100 },
+          { label: 'TOEFL', score: 95 },
+        ],
+      },
+    })
+
+    expect(result.errors?.[0]?.extensions?.issues).toEqual([
+      expect.objectContaining({ message: expect.stringContaining('TOEFL') }),
+    ])
+  })
+
+  it('accepts several test scores with distinct labels', async () => {
+    const server = createTestServer()
+
+    const data = await server.expectData(CREATE_PROFILE, {
+      input: {
+        ...validProfile,
+        testScores: [
+          { label: 'IELTS', score: 8 },
+          { label: 'GRE', score: 320 },
+        ],
+      },
+    })
+
+    expect(data.createProfile.testScores).toHaveLength(2)
+  })
+
   it('accepts a profile with no GPA and no test scores', async () => {
     const server = createTestServer()
 
@@ -335,6 +405,32 @@ describe('updateProfile', () => {
     )
 
     expect(result.errors?.[0]?.extensions?.code).toBe('NOT_FOUND')
+  })
+
+  it('rejects duplicate test score labels on update too', async () => {
+    const server = createTestServer()
+    const profileId = await seedProfile(server)
+
+    const result = await server.execute(
+      /* GraphQL */ `
+        mutation Update($id: ID!, $input: UpdateProfileInput!) {
+          updateProfile(id: $id, input: $input) {
+            id
+          }
+        }
+      `,
+      {
+        id: profileId,
+        input: {
+          testScores: [
+            { label: 'IELTS', score: 8 },
+            { label: 'IELTS', score: 6 },
+          ],
+        },
+      },
+    )
+
+    expect(result.errors?.[0]?.extensions?.code).toBe('BAD_USER_INPUT')
   })
 })
 
