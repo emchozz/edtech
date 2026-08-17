@@ -1,0 +1,318 @@
+[
+  {
+    "id": "prg-ucl-msc-cs",
+    "name": "MSc Computer Science",
+    "institution": "University College London",
+    "country": "United Kingdom",
+    "degreeType": "MASTERS",
+    "applicationDeadline": "2027-01-15",
+    "targetTerm": "Autumn 2027",
+    "requirements": [
+      {
+        "id": "req-ucl-cs-transcript",
+        "type": "ACADEMIC",
+        "title": "Official undergraduate transcript",
+        "description": "Certified transcript covering every year of your first degree.",
+        "dueOffsetDays": 45,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-ucl-cs-degree-cert",
+        "type": "ACADEMIC",
+        "title": "Degree certificate",
+        "description": "Award certificate, or a letter confirming expected completion.",
+        "dueOffsetDays": 30,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-ucl-cs-ielts",
+        "type": "TESTING",
+        "title": "IELTS Academic score",
+        "description": "Overall 7.0 with no component below 6.5.",
+        "dueOffsetDays": 60,
+        "required": true,
+        "evidenceType": "SCORE_REPORT"
+      },
+      {
+        "id": "req-ucl-cs-statement",
+        "type": "ESSAY",
+        "title": "Personal statement",
+        "description": "Up to 500 words on your motivation and technical background.",
+        "dueOffsetDays": 21,
+        "required": true,
+        "evidenceType": "TEXT"
+      },
+      {
+        "id": "req-ucl-cs-references",
+        "type": "RECOMMENDATION",
+        "title": "Two academic references",
+        "description": "Both referees must submit directly through the portal.",
+        "dueOffsetDays": 30,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-ucl-cs-portfolio",
+        "type": "ESSAY",
+        "title": "Code portfolio",
+        "description": "Optional link to public repositories or published work.",
+        "dueOffsetDays": 14,
+        "required": false,
+        "evidenceType": "LINK"
+      },
+      {
+        "id": "req-ucl-cs-fee",
+        "type": "ADMIN",
+        "title": "Application fee",
+        "description": "Non-refundable fee, payable when you submit.",
+        "dueOffsetDays": 0,
+        "required": true,
+        "evidenceType": "NONE"
+      }
+    ]
+  },
+  {
+    "id": "prg-edin-ma-education",
+    "name": "MA Education Policy",
+    "institution": "University of Edinburgh",
+    "country": "United Kingdom",
+    "degreeType": "MASTERS",
+    "applicationDeadline": "2026-11-30",
+    "targetTerm": "Autumn 2027",
+    "requirements": [
+      {
+        "id": "req-edin-edu-transcript",
+        "type": "ACADEMIC",
+        "title": "Official undergraduate transcript",
+        "description": "Certified transcript with the awarding classification.",
+        "dueOffsetDays": 40,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-edin-edu-toefl",
+        "type": "TESTING",
+        "title": "TOEFL iBT score",
+        "description": "Minimum total of 100, with 23 in each section.",
+        "dueOffsetDays": 55,
+        "required": true,
+        "evidenceType": "SCORE_REPORT"
+      },
+      {
+        "id": "req-edin-edu-essay",
+        "type": "ESSAY",
+        "title": "Research proposal",
+        "description": "1,000 word outline of the policy area you intend to study.",
+        "dueOffsetDays": 28,
+        "required": true,
+        "evidenceType": "TEXT"
+      },
+      {
+        "id": "req-edin-edu-reference",
+        "type": "RECOMMENDATION",
+        "title": "One academic reference",
+        "description": "From a tutor or supervisor who taught you recently.",
+        "dueOffsetDays": 21,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-edin-edu-cv",
+        "type": "ADMIN",
+        "title": "Curriculum vitae",
+        "description": "Two pages covering education and relevant employment.",
+        "dueOffsetDays": 21,
+        "required": false,
+        "evidenceType": "DOCUMENT"
+      }
+    ]
+  },
+  {
+    "id": "prg-tud-bsc-data",
+    "name": "BSc Data Science",
+    "institution": "TU Delft",
+    "country": "Netherlands",
+    "degreeType": "BACHELORS",
+    "applicationDeadline": "2027-04-01",
+    "targetTerm": "Autumn 2027",
+    "requirements": [
+      {
+        "id": "req-tud-data-diploma",
+        "type": "ACADEMIC",
+        "title": "Secondary school diploma",
+        "description": "Final diploma including mathematics at higher level.",
+        "dueOffsetDays": 50,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-tud-data-maths",
+        "type": "TESTING",
+        "title": "Mathematics entrance assessment",
+        "description": "Sat online, results issued within two weeks.",
+        "dueOffsetDays": 35,
+        "required": true,
+        "evidenceType": "SCORE_REPORT"
+      },
+      {
+        "id": "req-tud-data-english",
+        "type": "TESTING",
+        "title": "English proficiency evidence",
+        "description": "IELTS 6.5 overall, or an accepted equivalent.",
+        "dueOffsetDays": 35,
+        "required": true,
+        "evidenceType": "SCORE_REPORT"
+      },
+      {
+        "id": "req-tud-data-motivation",
+        "type": "ESSAY",
+        "title": "Motivation letter",
+        "description": "Why this programme, and what you intend to do afterwards.",
+        "dueOffsetDays": 14,
+        "required": true,
+        "evidenceType": "TEXT"
+      },
+      {
+        "id": "req-tud-data-id",
+        "type": "ADMIN",
+        "title": "Passport or national identity document",
+        "description": "Scan of the photograph page, valid for the whole programme.",
+        "dueOffsetDays": 7,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-tud-data-interview",
+        "type": "ADMIN",
+        "title": "Optional admissions interview",
+        "description": "Offered to shortlisted applicants only.",
+        "dueOffsetDays": 10,
+        "required": false,
+        "evidenceType": "NONE"
+      }
+    ]
+  },
+  {
+    "id": "prg-mit-phd-ai",
+    "name": "PhD Artificial Intelligence",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "United States",
+    "degreeType": "PHD",
+    "applicationDeadline": "2026-12-15",
+    "targetTerm": "Autumn 2027",
+    "requirements": [
+      {
+        "id": "req-mit-ai-transcript",
+        "type": "ACADEMIC",
+        "title": "Transcripts from every institution attended",
+        "description": "Including any study abroad or exchange periods.",
+        "dueOffsetDays": 60,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-mit-ai-gre",
+        "type": "TESTING",
+        "title": "GRE General Test",
+        "description": "Optional for this intake, but reviewed when submitted.",
+        "dueOffsetDays": 45,
+        "required": false,
+        "evidenceType": "SCORE_REPORT"
+      },
+      {
+        "id": "req-mit-ai-toefl",
+        "type": "TESTING",
+        "title": "TOEFL iBT score",
+        "description": "Minimum total of 100. Waived for degrees taught in English.",
+        "dueOffsetDays": 45,
+        "required": true,
+        "evidenceType": "SCORE_REPORT"
+      },
+      {
+        "id": "req-mit-ai-statement",
+        "type": "ESSAY",
+        "title": "Statement of purpose",
+        "description": "Research interests, prior work, and intended supervisors.",
+        "dueOffsetDays": 30,
+        "required": true,
+        "evidenceType": "TEXT"
+      },
+      {
+        "id": "req-mit-ai-writing-sample",
+        "type": "ESSAY",
+        "title": "Writing sample",
+        "description": "A paper or thesis chapter you authored or co-authored.",
+        "dueOffsetDays": 30,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-mit-ai-references",
+        "type": "RECOMMENDATION",
+        "title": "Three letters of recommendation",
+        "description": "At least two from academic referees.",
+        "dueOffsetDays": 21,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-mit-ai-fee",
+        "type": "ADMIN",
+        "title": "Application fee or fee waiver",
+        "description": "Waivers are decided within five working days.",
+        "dueOffsetDays": 0,
+        "required": true,
+        "evidenceType": "NONE"
+      }
+    ]
+  },
+  {
+    "id": "prg-uts-cert-analytics",
+    "name": "Graduate Certificate in Learning Analytics",
+    "institution": "University of Technology Sydney",
+    "country": "Australia",
+    "degreeType": "CERTIFICATE",
+    "applicationDeadline": "2026-09-30",
+    "targetTerm": "Spring 2027",
+    "requirements": [
+      {
+        "id": "req-uts-la-transcript",
+        "type": "ACADEMIC",
+        "title": "Undergraduate transcript",
+        "description": "Any discipline, minimum credit average.",
+        "dueOffsetDays": 30,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-uts-la-experience",
+        "type": "ADMIN",
+        "title": "Evidence of professional experience",
+        "description": "Two years in an education or analytics role.",
+        "dueOffsetDays": 21,
+        "required": true,
+        "evidenceType": "DOCUMENT"
+      },
+      {
+        "id": "req-uts-la-statement",
+        "type": "ESSAY",
+        "title": "Short statement of intent",
+        "description": "300 words on how the certificate fits your practice.",
+        "dueOffsetDays": 14,
+        "required": true,
+        "evidenceType": "TEXT"
+      },
+      {
+        "id": "req-uts-la-referee",
+        "type": "RECOMMENDATION",
+        "title": "Professional referee",
+        "description": "A current or recent line manager.",
+        "dueOffsetDays": 14,
+        "required": false,
+        "evidenceType": "TEXT"
+      }
+    ]
+  }
+]
